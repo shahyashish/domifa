@@ -16,10 +16,6 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 
-import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
-
-import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-
 import { environment } from "src/environments/environment";
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -43,7 +39,8 @@ import { StoreModule } from "@ngrx/store";
 import { registerLocaleData } from "@angular/common";
 import localeFr from "@angular/common/locales/fr";
 import { provideUserIdleConfig } from "angular-user-idle";
-import { RefusStructureFormComponent } from "./modules/structure/components/refus-structure-form/refus-structure-form.component";
+import { DsfrModalComponent } from "@edugouvfr/ngx-dsfr";
+import { LoadingComponent } from "./modules/shared/components/loading/loading.component";
 
 const disableAnimations =
   !("animate" in document.documentElement) ||
@@ -62,7 +59,7 @@ if (environment.production) {
 registerLocaleData(localeFr, "fr");
 @NgModule({
   bootstrap: [AppComponent],
-  declarations: [AppComponent, RefusStructureFormComponent],
+  declarations: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
   imports: [
     AppRoutingModule,
@@ -70,12 +67,12 @@ registerLocaleData(localeFr, "fr");
     BrowserAnimationsModule.withConfig({ disableAnimations }),
     FormsModule,
     ReactiveFormsModule,
-    FontAwesomeModule,
     GeneralModule,
-    NgbModule,
+    LoadingComponent,
     StoreModule.forRoot({ app: _usagerReducer }),
     SharedModule,
     MATOMO_INJECTORS,
+    DsfrModalComponent,
   ],
   providers: [
     AuthService,

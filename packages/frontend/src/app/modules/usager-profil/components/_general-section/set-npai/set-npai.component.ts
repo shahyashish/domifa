@@ -7,9 +7,10 @@ import { UsagerProfilService } from "../../../services/usager-profil.service";
 @Component({
   selector: "app-set-npai",
   templateUrl: "./set-npai.component.html",
+  standalone: false,
 })
 export class SetNpaiComponent implements OnDestroy {
-  @Input() public usager!: UsagerFormModel;
+  @Input({ required: true }) public usager!: UsagerFormModel;
   public subscription = new Subscription();
   public loading = false;
 

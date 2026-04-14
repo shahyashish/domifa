@@ -1,25 +1,23 @@
 <button
   type="button"
-  class="btn btn-danger me-2"
+  class="fr-btn fr-mr-1w"
   *ngIf="usager.decision.statut === 'RADIE'"
   [disabled]="loading"
   (click)="stopCourrier()"
 >
   <ng-container *ngIf="loading">
-    <fa-icon
-      class="list-icon-disabled"
-      [icon]="['fas', 'circle-notch']"
-      animation="spin"
-    >
-    </fa-icon>
+    <span
+      class="fr-icon-refresh-line fr-icon--spin fr-mr-1w"
+      aria-hidden="true"
+    ></span>
     <span class="list-icon-disabled">Veuillez patienter</span>
   </ng-container>
   <ng-container *ngIf="!loading && !usager.options?.npai?.actif">
-    <span class="list-icon icon-ban me-2"></span>
+    <span class="list-icon icon-ban fr-mr-1w"></span>
     <span>Ne plus accepter le courrier</span>
   </ng-container>
   <ng-container *ngIf="!loading && usager.options?.npai?.actif">
-    <span class="list-icon icon-ban me-2"></span>
+    <span class="list-icon icon-ban fr-mr-1w"></span>
     <span>Accepter le courrier</span>
   </ng-container>
 </button>
